@@ -3,11 +3,23 @@ String arabeRomain(int n) {
     return "Nombre hors limite (1-3999)";
   }
 
-  List<int> valeurs = 
-  [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];
+  List<int> valeurs = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];
 
-  List<String> symboles = 
-  ["M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"];
+  List<String> symboles = [
+    "M",
+    "CM",
+    "D",
+    "CD",
+    "C",
+    "XC",
+    "L",
+    "XL",
+    "X",
+    "IX",
+    "V",
+    "IV",
+    "I",
+  ];
 
   String resultat = "";
 
@@ -21,7 +33,6 @@ String arabeRomain(int n) {
   return resultat;
 }
 
-// Fonction 2 : Romain → Arabe
 int romainArabe(String r) {
   Map<String, int> val = {
     "I": 1,
@@ -30,7 +41,7 @@ int romainArabe(String r) {
     "L": 50,
     "C": 100,
     "D": 500,
-    "M": 1000
+    "M": 1000,
   };
 
   int somme = 0;
@@ -54,13 +65,6 @@ int romainArabe(String r) {
 }
 
 void main() {
-  // Test 1
-  int nombre = 2080;
-  String romain = arabeRomain(nombre);
-  print("$nombre en romain = $romain");
-
-  // Test 2
-  String testRomain = "MMCMXC";
-  int arabe = romainArabe(testRomain);
-  print("$testRomain en arabe = $arabe");
+  int nombre = 3999;
+  print("$nombre = ${arabeRomain(nombre)} = " "${romainArabe(arabeRomain(nombre))}");
 }
